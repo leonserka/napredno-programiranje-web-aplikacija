@@ -1,6 +1,6 @@
 # Napredno programiranje web aplikacija
 
-Rješenja laboratorijskih vježbi, organizirana u mape `lab1`, `lab2` i `lab3`.
+Rješenja laboratorijskih vježbi, organizirana u mape `lab1`, `lab2`, `lab3` i `lab4`.
 
 ## Pregled
 
@@ -9,10 +9,11 @@ Rješenja laboratorijskih vježbi, organizirana u mape `lab1`, `lab2` i `lab3`.
 | `lab1` | JavaScript zadaci u zasebnim `.js` datotekama | Spremljeni zadaci 1–7 |
 | `lab2` | JavaScript zadaci u zasebnim `.js` datotekama | Spremljeni zadaci 1–8 i 15–17; zadaci 9–14 nisu dodani |
 | `lab3` | React aplikacija s povezanim padajućim izbornicima | Riješen zadatak 1; zadatak 2 radit će se naknadno |
+| `lab4` | Filter proizvoda, rezultati i zasebna ruta za detalje | Riješeno |
 
 ## Preduvjeti
 
-Potreban je Node.js s npm-om. Za dohvat podataka u labu 3 potrebna je internetska veza.
+Potreban je Node.js s npm-om. Za dohvat podataka u labovima 3 i 4 potrebna je internetska veza.
 
 ## Pokretanje labova 1 i 2
 
@@ -67,8 +68,27 @@ Na sustavima gdje PowerShell ne blokira npm skriptu može se koristiti i `npm` u
 
 Drugi zadatak još nije implementiran. Rješenje će se izraditi zasebno pomoću vlastitog `useDropdown` hooka, uz očuvanje rješenja prvog zadatka.
 
+## Lab 4 — React Router i klasna komponenta
+
+Lab 4 nadograđuje filter iz laba 3. Izbornici **Kategorija** i **Proizvod** i dalje koriste podatke iz DummyJSON-a. Klikom na **Filtriraj** komponenta `Result` prikaže sve proizvode odabrane kategorije ili samo odabrani proizvod.
+
+Uz svaki rezultat nalazi se gumb **Detalji**. React Router otvara `/details/:id`, gdje klasna komponenta `Details` dohvaća proizvod po ID-u u `componentDidMount()` i prikazuje njegove podatke. `WrappedDetails` čita ID iz rute pomoću `useParams()` i prosljeđuje ga komponenti `Details`, po uzoru na primjer profesorice.
+
+### Pokretanje
+
+Iz korijenske mape projekta:
+
+```powershell
+cd lab4
+npm.cmd install
+npm.cmd run dev
+```
+
+Otvoriti adresu koju ispiše Parcel, odabrati kategoriju, kliknuti **Filtriraj** i zatim **Detalji** uz željeni proizvod.
+
+
 ## Generirane datoteke
 
 Zajednički `.gitignore` izostavlja `node_modules`, Parcel predmemoriju i `dist`. Te se mape automatski ponovno stvaraju instalacijom paketa i pokretanjem odnosno izgradnjom aplikacije.
 
-`package.json` i `package-lock.json` ostaju u projektu radi instalacije potrebnih paketa i bilježenja njihovih verzija.
+`package.json` sadrži popis paketa i naredbe za pokretanje. npm pri instalaciji ponovno stvara `package-lock.json`, koji Git ignorira za labove 3 i 4.
