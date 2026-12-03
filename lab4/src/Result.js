@@ -1,22 +1,12 @@
-﻿import React from "react";
-import { useNavigate } from "react-router-dom";
+import React from "react";
+import Product from "./Product";
 
-const Result = ({ data }) => {
-  const navigate = useNavigate();
+const Result = ({ data, category }) => {
   return (
     <div>
-      <h2>Rezultati</h2>
-      {!data.length && (
-        <p>Nema rezultata. Odaberite filter i kliknite Filtriraj.</p>
-      )}
       {data.map((item) => (
-        <div key={item.id}>
-          <h3>{item.title}</h3>
-          <p>Cijena: {item.price} USD</p>
-          <button type="button" onClick={() => navigate(`/details/${item.id}`)}>
-            Detalji
-          </button>
-        </div>
+        <Product key={item.id} title={item.title} category={category}
+          id={item.id} price={item.price} />
       ))}
     </div>
   );

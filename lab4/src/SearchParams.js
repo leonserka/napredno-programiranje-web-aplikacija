@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Result from "./Result";
 
 const SearchParams = () => {
@@ -40,9 +40,7 @@ const SearchParams = () => {
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        setResults(
-          products.filter((item) => !product || item.title === product)
-        );
+        setResults(products.filter((item) => !product || item.title === product));
       }}
     >
       <label>
@@ -72,7 +70,7 @@ const SearchParams = () => {
       </label>
       <br />
       <button type="submit">Filtriraj</button>
-      <Result data={results} />
+      <Result data={results} category={category} />
     </form>
   );
 };

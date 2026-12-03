@@ -72,7 +72,7 @@ Drugi zadatak još nije implementiran. Rješenje će se izraditi zasebno pomoću
 
 Lab 4 nadograđuje filter iz laba 3. Izbornici **Kategorija** i **Proizvod** i dalje koriste podatke iz DummyJSON-a. Klikom na **Filtriraj** komponenta `Result` prikaže sve proizvode odabrane kategorije ili samo odabrani proizvod.
 
-Uz svaki rezultat nalazi se gumb **Detalji**. React Router otvara `/details/:id`, gdje klasna komponenta `Details` dohvaća proizvod po ID-u u `componentDidMount()` i prikazuje njegove podatke. `WrappedDetails` čita ID iz rute pomoću `useParams()` i prosljeđuje ga komponenti `Details`, po uzoru na primjer profesorice.
+Uz svaki rezultat nalazi se gumb **Detalji**. React Router otvara `/:category/details/:id`. `WrappedDetails` čita kategoriju i ID iz rute pomoću `useParams()`. Klasna komponenta `Details` dohvaća proizvode iz kategorije u `componentDidMount()`, pronalazi proizvod po ID-u i prikazuje podatke. Po uzoru na primjer profesorice, `Result` koristi zasebnu komponentu `Product` za svaki rezultat.
 
 ### Pokretanje
 
