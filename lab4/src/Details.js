@@ -15,8 +15,6 @@ class Details extends Component {
       .then((response) => response.json())
       .then(({ products }) => {
         let filteredProducts = products.filter((product) => product.id == this.props.id);
-        if (!filteredProducts.length)
-          throw new Error("Proizvod nije pronađen.");
         this.setState({
           title: filteredProducts[0].title,
           description: filteredProducts[0].description,
@@ -24,16 +22,15 @@ class Details extends Component {
           loading: false,
         });
       })
-      .catch((error) => this.setState({ error: error.message, loading: false }));
+      .catch((err) => console.log(err));
   }
 
   render() {
-    const { loading, error, title, description, price } = this.state;
+    const { loading, title, description, price } = this.state;
     return (
       <div className="details">
         <Link to="/">Povratak na filter</Link>
         {loading && <p>Učitavanje...</p>}
-        {error && <p>{error}</p>}
         {title && (
           <div>
             <h1>{title}</h1>
