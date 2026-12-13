@@ -1,0 +1,23 @@
+{
+  "name": "lab6",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "parcel src/index.html --host 127.0.0.1 --port 1237",
+    "build": "parcel build src/index.html",
+    "start": "node --env-file-if-exists=.env server/app.js",
+    "import-products": "node --env-file-if-exists=.env server/importProducts.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongoose": "^8.0.0",
+    "parcel": "^2.16.4",
+    "react": "^16.13.1",
+    "react-dom": "^16.13.1",
+    "react-router-dom": "^6.30.1"
+  },
+  "overrides": {
+    "@swc/core": "1.16.22"
+  }
+}

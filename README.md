@@ -1,6 +1,6 @@
 # Napredno programiranje web aplikacija
 
-Rješenja laboratorijskih vježbi, organizirana u mape `lab1`, `lab2`, `lab3`, `lab4` i `lab5`.
+Rješenja laboratorijskih vježbi, organizirana u mape od `lab1` do `lab6`.
 
 ## Pregled
 
@@ -11,6 +11,7 @@ Rješenja laboratorijskih vježbi, organizirana u mape `lab1`, `lab2`, `lab3`, `
 | `lab3` | React aplikacija s povezanim padajućim izbornicima | Riješen zadatak 1; zadatak 2 radit će se naknadno |
 | `lab4` | Filter proizvoda, rezultati i zasebna ruta za detalje | Riješeno |
 | `lab5` | Košarica s Context API-jem i potvrda dodavanja kroz Portal | Riješeno |
+| `lab6` | Express API, MongoDB i React | [Upute za pokretanje](lab6/README.md) |
 
 ## Preduvjeti
 

@@ -1,0 +1,110 @@
+[
+  {
+    "barcode": "3250390000266",
+    "title": "Farine de blé T45 1kg",
+    "category": "Brašno i šećer",
+    "description": "Marka: Chabrior, Intermarché. Pakiranje: 1000 g.",
+    "price": 0.85,
+    "priceDate": "2024-10-19",
+    "sourcePriceId": 39620
+  },
+  {
+    "barcode": "3410280020594",
+    "title": "Farine de blé T55 1kg",
+    "category": "Brašno i šećer",
+    "description": "Marka: CHABRIOR, Top budget. Pakiranje: 1000 g.",
+    "price": 0.77,
+    "priceDate": "2024-10-19",
+    "sourcePriceId": 39663
+  },
+  {
+    "barcode": "3165430810005",
+    "title": "Daddy cristal sachet 1kg - gamme courants",
+    "category": "Brašno i šećer",
+    "description": "Marka: Daddy. Pakiranje: 1000 g.",
+    "price": 1.66,
+    "priceDate": "2024-10-19",
+    "sourcePriceId": 39684
+  },
+  {
+    "barcode": "3267031040581",
+    "title": "Camembert de Normandie AOP au Lait Cru (22% MG)",
+    "category": "Mliječni proizvodi",
+    "description": "Marka: Gillot. Pakiranje: 250 g.",
+    "price": 4.32,
+    "priceDate": "2024-10-19",
+    "sourcePriceId": 39609
+  },
+  {
+    "barcode": "3033491772917",
+    "title": "Skyr nature",
+    "category": "Mliječni proizvodi",
+    "description": "Marka: Danone.",
+    "price": 2.71,
+    "priceDate": "2024-10-19",
+    "sourcePriceId": 39679
+  },
+  {
+    "barcode": "3155250347621",
+    "title": "Beurre doux bio",
+    "category": "Mliječni proizvodi",
+    "description": "Marka: Président. Pakiranje: 250 g.",
+    "price": 3.7,
+    "priceDate": "2024-10-19",
+    "sourcePriceId": 39674
+  },
+  {
+    "barcode": "3560070283484",
+    "title": "Épinards",
+    "category": "Povrće",
+    "description": "Marka: Carrefour. Pakiranje: 395 g.",
+    "price": 1.25,
+    "priceDate": "2024-10-28",
+    "sourcePriceId": 42629
+  },
+  {
+    "barcode": "3560070206469",
+    "title": "Champignons de Paris",
+    "category": "Povrće",
+    "description": "Marka: Carrefour. Pakiranje: 585 g (3 x 195g).",
+    "price": 1.99,
+    "priceDate": "2024-10-28",
+    "sourcePriceId": 42630
+  },
+  {
+    "barcode": "3523680497290",
+    "title": "Pommes de Terre",
+    "category": "Povrće",
+    "description": "Marka: Carrefour, Simpl. Pakiranje: 1 kg.",
+    "price": 0.99,
+    "priceDate": "2024-10-28",
+    "sourcePriceId": 42632
+  },
+  {
+    "barcode": "5017689002732",
+    "title": "Curry powder Mild Madras",
+    "category": "Začini",
+    "description": "Marka: TRS Asia’s finest foods. Pakiranje: 100g.",
+    "price": 1.5,
+    "priceDate": "2024-10-18",
+    "sourcePriceId": 39730
+  },
+  {
+    "barcode": "5017689002602",
+    "title": "Hot Madras Curry Powder / Heiße Madras Currypulver",
+    "category": "Začini",
+    "description": "Marka: TRS. Pakiranje: 100 g.",
+    "price": 1.5,
+    "priceDate": "2024-10-18",
+    "sourcePriceId": 39731
+  },
+  {
+    "barcode": "5017689004217",
+    "title": "TRS Turmeric Powder Haldi poudre de curcuma",
+    "category": "Začini",
+    "description": "Marka: TRS. Pakiranje: 100g.",
+    "price": 1.5,
+    "priceDate": "2024-10-18",
+    "sourcePriceId": 39732
+  }
+]
