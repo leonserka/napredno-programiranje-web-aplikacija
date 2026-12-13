@@ -1,6 +1,6 @@
 # Napredno programiranje web aplikacija
 
-Rješenja laboratorijskih vježbi, organizirana u mape `lab1`, `lab2`, `lab3` i `lab4`.
+Rješenja laboratorijskih vježbi, organizirana u mape `lab1`, `lab2`, `lab3`, `lab4` i `lab5`.
 
 ## Pregled
 
@@ -10,6 +10,7 @@ Rješenja laboratorijskih vježbi, organizirana u mape `lab1`, `lab2`, `lab3` i 
 | `lab2` | JavaScript zadaci u zasebnim `.js` datotekama | Spremljeni zadaci 1–8 i 15–17; zadaci 9–14 nisu dodani |
 | `lab3` | React aplikacija s povezanim padajućim izbornicima | Riješen zadatak 1; zadatak 2 radit će se naknadno |
 | `lab4` | Filter proizvoda, rezultati i zasebna ruta za detalje | Riješeno |
+| `lab5` | Košarica s Context API-jem i potvrda dodavanja kroz Portal | Riješeno |
 
 ## Preduvjeti
 
@@ -86,6 +87,17 @@ npm.cmd run dev
 
 Otvoriti adresu koju ispiše Parcel, odabrati kategoriju, kliknuti **Filtriraj** i zatim **Detalji** uz željeni proizvod.
 
+## Lab 5 — košarica i Portal
+
+Lab 5 koristi lokalni mock proizvoda iz DummyJSON-a. Stanje košarice zajedničko je svim rutama i traje dok je aplikacija otvorena. Dodavanje proizvoda na ruti detalja otvara potvrdu, a gumb **Da** vodi na `/cart`.
+
+Iz korijenske mape projekta pokrenuti:
+
+```cmd
+cd lab5
+npm install
+npm run dev -- --port 1236
+```
 
 ## Generirane datoteke
 

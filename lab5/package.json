@@ -1,0 +1,18 @@
+{
+  "name": "lab5",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "parcel src/index.html",
+    "build": "parcel build src/index.html"
+  },
+  "dependencies": {
+    "parcel": "^2.0.1",
+    "react": "^16.13.1",
+    "react-dom": "^16.13.1",
+    "react-router-dom": "^6.30.1"
+  },
+  "overrides": {
+    "@swc/core": "1.16.22"
+  }
+}
