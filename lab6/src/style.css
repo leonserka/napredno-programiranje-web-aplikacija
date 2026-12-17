@@ -9,18 +9,10 @@ body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-main,
-.navigation {
+main {
   max-width: 760px;
   margin: 0 auto;
   padding: 1rem 1.25rem;
-}
-
-.navigation {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  border-bottom: 1px solid #cbd2d6;
 }
 
 a {
@@ -52,39 +44,4 @@ button {
   display: block;
   max-width: min(100%, 22rem);
   margin-top: 0.25rem;
-}
-
-.modal {
-  max-width: min(28rem, calc(100vw - 2rem));
-  padding: 1.5rem;
-  border: 0;
-  border-radius: 0.5rem;
-  color: inherit;
-}
-
-.modal::backdrop {
-  background: rgb(0 0 0 / 45%);
-}
-
-.modal h2 {
-  margin-top: 0;
-}
-
-.modal-actions,
-.cart-items li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.cart-items {
-  list-style: none;
-  padding: 0;
-}
-
-.cart-items li {
-  justify-content: space-between;
-  border-bottom: 1px solid #cbd2d6;
-  padding-block: 0.75rem;
 }
