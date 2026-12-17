@@ -9,7 +9,6 @@ try {
   await connectDatabase();
   await Product.init();
 
-  // Upsert po barkodu, tako da ponovni import ne stvara duplikate.
   await Product.bulkWrite(
     products.map((product) => ({
       updateOne: {

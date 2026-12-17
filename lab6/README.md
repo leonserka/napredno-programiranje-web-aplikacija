@@ -1,6 +1,6 @@
 # Lab 6 — Express i MongoDB
 
-React dohvaća kategorije, proizvode i detalje iz Express API-ja. Express koristi Mongoose za čitanje kolekcije `products` u bazi `lab6`. Košarica i modal rade kao u labu 5.
+React dohvaća kategorije, proizvode i detalje iz Express API-ja. Express koristi Mongoose za čitanje kolekcije `products` u bazi `lab6`. Lab 6 nadograđuje filter, rezultate i detalje iz laba 4.
 
 ## Pokretanje
 
@@ -40,6 +40,6 @@ Za detalje prvo pošalji zahtjev **Proizvodi**, kopiraj `id` iz jedne stavke i u
 
 ## Podaci
 
-`server/data/open-prices.json` sadrži 12 stvarnih zapisa o prehrambenim proizvodima i zabilježenim cijenama u EUR iz javnog skupa [Open Prices by Open Food Facts](https://huggingface.co/datasets/openfoodfacts/open-prices), objavljenog pod [licencom ODbL](https://openfoodfacts.github.io/open-prices/guides/data/#license). Podaci su razvrstani za potrebe laba, a `sourcePriceId` čuva ID izvornog zapisa. U detaljima je vidljiv datum zabilježene cijene.
+`server/data/open-prices.json` sadrži 12 stvarnih zapisa o prehrambenim proizvodima i zabilježenim cijenama u EUR iz javnog skupa [Open Prices by Open Food Facts](https://huggingface.co/datasets/openfoodfacts/open-prices), objavljenog pod [licencom ODbL](https://openfoodfacts.github.io/open-prices/guides/data/#license). Podaci su razvrstani za potrebe laba, a `sourcePriceId` čuva ID izvornog zapisa.
 
 `npm run import-products` uvozi podatke u MongoDB i pri ponovnom pokretanju ažurira postojeće zapise po barkodu. API čita iz MongoDB-a, a datoteka služi za početni uvoz.

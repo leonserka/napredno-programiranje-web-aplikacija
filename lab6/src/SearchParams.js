@@ -8,96 +8,65 @@ const SearchParams = () => {
   const [products, setProducts] = useState([]);
   const [productId, setProductId] = useState("");
   const [results, setResults] = useState([]);
-  const [loadingCategories, setLoadingCategories] = useState(true);
-  const [loadingProducts, setLoadingProducts] = useState(false);
-  const [error, setError] = useState("");
+
+  async function getCategories() {
+    const data = await getJson("/api/categories");
+    setCategories(data);
+    setCategory(data[0] || "");
+  }
+
+  function getProductsByCategory() {
+    if (!category) return;
+
+    setResults([]);
+    setProducts([]);
+    setProductId("");
+
+    getJson("/api/products?category=" + encodeURIComponent(category))
+      .then(setProducts)
+      .catch(console.error);
+  }
 
   useEffect(() => {
-    const controller = new AbortController();
-
-    getJson("/api/categories", controller.signal)
-      .then((data) => {
-        setCategories(data);
-        setCategory(data[0] || "");
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setError("Kategorije se nisu mogle učitati.");
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoadingCategories(false);
-      });
-
-    return () => controller.abort();
+    getCategories();
   }, []);
 
   useEffect(() => {
-    if (!category) return;
-    const controller = new AbortController();
-    setLoadingProducts(true);
-
-    getJson("/api/products?category=" + encodeURIComponent(category), controller.signal)
-      .then(setProducts)
-      .catch(() => {
-        if (!controller.signal.aborted) setError("Proizvodi se nisu mogli učitati.");
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoadingProducts(false);
-      });
-
-    return () => controller.abort();
+    getProductsByCategory();
   }, [category]);
 
-  function changeCategory(e) {
-    setCategory(e.target.value);
-    setProductId("");
-    setProducts([]);
-    setResults([]);
-    setError("");
-  }
-
-  function filterProducts(e) {
-    e.preventDefault();
-    setResults(products.filter((item) => !productId || item.id === productId));
-  }
-
   return (
-    <>
-      <h1>Proizvodi</h1>
-      {error && <p role="alert">{error}</p>}
-      {loadingCategories && <p>Učitavanje kategorija...</p>}
-      {!loadingCategories && !error && !categories.length && <p>U bazi još nema proizvoda.</p>}
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        setResults(products.filter((item) => !productId || item.id === productId));
+      }}
+    >
+      <label>
+        Kategorija: {category}
+        <br />
+        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+          {categories.map((item) => (
+            <option key={item} value={item}>{item}</option>
+          ))}
+        </select>
+      </label>
+      <br />
 
-      <form onSubmit={filterProducts}>
-        <div className="filters">
-          <div className="filter-field">
-            <label htmlFor="category">Kategorija</label>
-            <select id="category" value={category} onChange={changeCategory} disabled={!categories.length}>
-              {categories.map((item) => (
-                <option key={item} value={item}>{item}</option>
-              ))}
-            </select>
-          </div>
-
-          <div className="filter-field">
-            <label htmlFor="product">Proizvod</label>
-            <select
-              id="product"
-              value={productId}
-              onChange={(e) => setProductId(e.target.value)}
-              disabled={!products.length}
-            >
-              <option value="">Odaberite proizvod</option>
-              {products.map((item) => (
-                <option key={item.id} value={item.id}>{item.title}</option>
-              ))}
-            </select>
-          </div>
-          <button type="submit" disabled={!products.length}>Filtriraj</button>
-        </div>
-        {loadingProducts && <p>Učitavanje proizvoda...</p>}
-        <Result data={results} category={category} />
-      </form>
-    </>
+      <label>
+        Proizvod: {products.find((item) => item.id === productId)?.title}
+        <br />
+        <select value={productId} onChange={(e) => setProductId(e.target.value)}>
+          <option value="">Odaberite proizvod</option>
+          {products.map((item) => (
+            <option key={item.id} value={item.id}>{item.title}</option>
+          ))}
+        </select>
+      </label>
+      <br />
+      <button type="submit">Filtriraj</button>
+      <Result data={results} category={category} />
+    </form>
   );
 };
 

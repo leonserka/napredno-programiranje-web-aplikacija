@@ -1,19 +1,19 @@
 import React from "react";
 import { render } from "react-dom";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import SearchParams from "./SearchParams";
 import WrappedDetails from "./Details";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 const App = () => {
   return (
-    <Router>
-      <main>
+    <div>
+      <Router>
         <Routes>
-          <Route path="/" element={<SearchParams />} />
           <Route path="/:category/details/:id" element={<WrappedDetails />} />
+          <Route path="/" element={<SearchParams />} />
         </Routes>
-      </main>
-    </Router>
+      </Router>
+    </div>
   );
 };
 
