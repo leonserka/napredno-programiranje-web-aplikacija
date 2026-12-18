@@ -1,6 +1,5 @@
 import React, { Component } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getJson } from "./api";
 
 class Details extends Component {
   constructor(props) {
@@ -8,17 +7,19 @@ class Details extends Component {
     this.state = { loading: true };
   }
 
-  componentDidMount() {
+  async componentDidMount() {
     const { category, id } = this.props;
 
-    getJson("/api/products/" + encodeURIComponent(id))
-      .then((product) => {
-        this.setState({ product: product.category === category ? product : null, loading: false });
-      })
-      .catch((error) => {
-        console.error(error);
-        this.setState({ loading: false });
-      });
+    try {
+      const response = await fetch("/api/products/" + encodeURIComponent(id));
+      if (!response.ok) throw new Error("Dohvat detalja nije uspio.");
+
+      const product = await response.json();
+      this.setState({ product: product.category === category ? product : null, loading: false });
+    } catch (error) {
+      console.error(error);
+      this.setState({ loading: false });
+    }
   }
 
   render() {
@@ -43,6 +44,7 @@ class Details extends Component {
 
 const WrappedDetails = (props) => {
   const params = useParams();
+  // Šaljemo category i id iz URL-a kao zasebne propse u Details.
   return <Details {...props} {...params} />;
 };
 

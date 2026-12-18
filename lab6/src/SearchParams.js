@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import Result from "./Result";
-import { getJson } from "./api";
 
 const SearchParams = () => {
   const [categories, setCategories] = useState([]);
@@ -10,35 +9,41 @@ const SearchParams = () => {
   const [results, setResults] = useState([]);
 
   async function getCategories() {
-    const data = await getJson("/api/categories");
-    setCategories(data);
-    setCategory(data[0] || "");
+    const productCategories = await fetch("/api/categories");
+
+    const result = await productCategories.json();
+
+    setCategories(result);
+    setCategory(result[0] || "");
   }
 
-  function getProductsByCategory() {
+  async function getProductsByCategory() {
     if (!category) return;
 
     setResults([]);
     setProducts([]);
     setProductId("");
 
-    getJson("/api/products?category=" + encodeURIComponent(category))
-      .then(setProducts)
-      .catch(console.error);
+    const response = await fetch("/api/products?category=" + encodeURIComponent(category));
+    if (!response.ok) throw new Error("Dohvat proizvoda nije uspio.");
+
+    const json = await response.json();
+    setProducts(json);
   }
 
   useEffect(() => {
-    getCategories();
-  }, []);
+    getCategories().catch(console.error);
+  }, []); // učita kategorije pri prvom prikazu
 
   useEffect(() => {
-    getProductsByCategory();
-  }, [category]);
+    getProductsByCategory().catch(console.error);
+  }, [category]); // učita proizvode kad se promijeni kategorija
 
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
+        // Filtriramo listu koju smo već dohvatili.
         setResults(products.filter((item) => !productId || item.id === productId));
       }}
     >

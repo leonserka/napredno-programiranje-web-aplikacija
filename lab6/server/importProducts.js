@@ -9,6 +9,7 @@ try {
   await connectDatabase();
   await Product.init();
 
+  // Po barkodu ažurira postojeći proizvod ili doda novi.
   await Product.bulkWrite(
     products.map((product) => ({
       updateOne: {

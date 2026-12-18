@@ -5,12 +5,12 @@ import { Product } from "../models/ProductModel.js";
 const productRouter = express.Router();
 
 productRouter.get("/categories", async (_req, res) => {
-  const categories = await Product.distinct("category");
+  const categories = await Product.distinct("category"); // kategorije bez ponavljanja
   res.json(categories.sort());
 });
 
 productRouter.get("/products", async (req, res) => {
-  const { category } = req.query;
+  const { category } = req.query; // npr. ?category=Povrće
 
   if (category !== undefined && typeof category !== "string") {
     return res.status(400).json({ message: "Kategorija mora biti tekst." });
@@ -22,7 +22,7 @@ productRouter.get("/products", async (req, res) => {
 });
 
 productRouter.get("/products/:id", async (req, res) => {
-  const { id } = req.params;
+  const { id } = req.params; // ID iz putanje /api/products/:id
 
   if (!mongoose.isObjectIdOrHexString(id)) {
     return res.status(400).json({ message: "ID proizvoda nije valjan." });

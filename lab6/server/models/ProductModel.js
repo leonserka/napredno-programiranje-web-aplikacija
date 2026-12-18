@@ -13,6 +13,7 @@ const productSchema = new mongoose.Schema(
   {
     versionKey: false,
     toJSON: {
+      // MongoDB-ov _id šaljemo Reactu kao tekstualni id.
       transform: (_doc, { _id, ...product }) => ({ id: String(_id), ...product }),
     },
   }
