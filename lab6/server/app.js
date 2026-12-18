@@ -17,16 +17,10 @@ app.get("/{*path}", (_req, res) => {
   res.sendFile(fileURLToPath(new URL("../dist/index.html", import.meta.url)));
 });
 
-app.use((error, _req, res, next) => {
-  if (res.headersSent) return next(error);
-  const status = error.status === 404 ? 404 : 500;
-  res.status(status).json({ message: status === 404 ? "Stranica nije pronađena." : "Greška na poslužitelju." });
-});
-
 try {
   await connectDatabase();
   app.listen(port, "127.0.0.1", () => {
-    console.log("Lab 6 API radi na http://127.0.0.1:" + port + "/api");
+    console.log("Lab 6 radi na http://127.0.0.1:" + port);
   });
 } catch {
   console.error("MongoDB nije dostupan. Provjeri je li pokrenut i je li MONGODB_URI ispravan.");
